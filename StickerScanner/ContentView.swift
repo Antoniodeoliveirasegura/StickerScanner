@@ -8,17 +8,23 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var selectedTab: Tab = .camera
+
+    enum Tab {
+        case camera, stickers
+    }
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack(alignment: .bottom) {
+            if selectedTab == .camera {
+                CameraScannerView()
+            } else {
+                StickerCollectionView()
+            }
+
+            CustomTabBar(selectedTab: $selectedTab)
         }
-        .padding()
+        .ignoresSafeArea(edges: .bottom)
     }
 }
 
-#Preview {
-    ContentView()
-}
